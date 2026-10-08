@@ -1,0 +1,253 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #1e293b;
+}
+
+/* =========================
+   HEADER
+========================= */
+.header {
+    background: white;
+    padding: 25px 40px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.header h1 {
+    font-size: 30px;
+    margin-bottom: 6px;
+}
+
+.header p {
+    color: #64748b;
+}
+
+/* =========================
+   DASHBOARD LAYOUT
+========================= */
+.dashboard {
+    padding: 30px;
+    max-width: 1600px;
+    margin: auto;
+}
+
+/* =========================
+   KPI SECTION
+========================= */
+.kpi-section {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.kpi-card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.06);
+    transition: all .3s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,.1);
+}
+
+.kpi-label {
+    display: block;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.kpi-card h2 {
+    font-size: 34px;
+    font-weight: 700;
+}
+
+#riskLevel { color: #f59e0b; }
+#alertCount { color: #dc2626; }
+#trendValue { color: #16a34a; }
+
+/* =========================
+   CARDS
+========================= */
+.card {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.06);
+    margin-bottom: 25px;
+    transition: all .3s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+/* =========================
+   CHART AREA (IMPORTANT FIX)
+========================= */
+.chart-container {
+    position: relative;
+    height: 500px;
+    min-height: 500px;
+    width: 100%;
+    overflow: hidden;
+    z-index: 1;
+}
+
+canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}
+
+/* =========================
+   GRID SECTION
+========================= */
+.grid-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* =========================
+   ALERT BOX
+========================= */
+.alert-box {
+    text-align: center;
+    padding: 25px;
+}
+
+.alert-number {
+    font-size: 52px;
+    font-weight: bold;
+    color: #dc2626;
+}
+
+/* =========================
+   SUMMARY
+========================= */
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid #eee;
+}
+
+/* =========================
+   CONTROLS
+========================= */
+.controls-grid {
+    display: grid;
+    grid-template-columns: 2fr 2fr 1fr;
+    gap: 20px;
+    align-items: end;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background: white;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.run-btn {
+    width: 100%;
+    padding: 13px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.run-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* EXPORT BUTTONS */
+.export-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.export-buttons button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+.export-buttons button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+@media (max-width: 1000px) {
+
+    .kpi-section {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-two {
+        grid-template-columns: 1fr;
+    }
+
+    .controls-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-container {
+        height: 400px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .kpi-section {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        padding: 20px;
+    }
+
+    .dashboard {
+        padding: 15px;
+    }
+
+    .chart-container {
+        height: 320px;
+    }
+}

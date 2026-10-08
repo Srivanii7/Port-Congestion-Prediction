@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Port Traffic Forecasting Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="header-left">
+            <h1>🚢 Port Traffic Forecasting System</h1>
+            <p>AI-Powered Congestion Forecasting Dashboard</p>
+        </div>
+
+    </header>
+
+
+    <div class="dashboard">
+
+        <!-- KPI SECTION -->
+
+        <section class="kpi-section">
+
+            <div class="kpi-card">
+                <span class="kpi-label">Current Congestion</span>
+                <h2 id="currentCongestion">22.49 Ships</h2>
+            </div>
+
+            <div class="kpi-card">
+                <span class="kpi-label">Risk Level</span>
+                <h2 id="riskLevel">High</h2>
+            </div>
+
+            <div class="kpi-card">
+                <span class="kpi-label">Alerts</span>
+                <h2 id="alertCount">20</h2>
+            </div>
+
+            <div class="kpi-card">
+                <span class="kpi-label">Trend</span>
+                <h2 id="trendValue">Stable</h2>
+            </div>
+
+        </section>
+
+
+
+        <!-- CHART -->
+
+        <section class="card chart-card">
+
+            <div class="card-header">
+                <h3>Port Traffic Forecast</h3>
+            </div>
+
+            <div class="chart-container">
+                 <canvas id="forecastChart"></canvas>
+            </div>
+
+        </section>
+
+
+
+        <!-- ALERTS + SUMMARY -->
+
+        <section class="grid-two">
+
+            <div class="card">
+
+                <h3>⚠ Congestion Alerts</h3>
+
+                <div class="alert-box">
+                    <div class="alert-number" id="totalAlerts">20</div>
+                    <p>Total Alerts Detected</p>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>📊 Prediction Summary</h3>
+
+                <div class="summary-row">
+                    <span>Average Prediction</span>
+                    <strong id="avgPrediction">19.17</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Maximum Prediction</span>
+                    <strong id="maxPrediction">20.63</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Minimum Prediction</span>
+                    <strong id="minPrediction">15.57</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Std Deviation</span>
+                    <strong id="stdPrediction">1.02</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- CONTROL PANEL -->
+
+        <section class="card controls">
+
+            <h3>Forecast Configuration</h3>
+
+            <div class="controls-grid">
+
+                <div>
+
+                    <label>Scenario</label>
+
+                    <select id="scenario">
+                        <option value="normal">Normal Operations</option>
+                        <option value="peak">Peak Congestion</option>
+                        <option value="weekend">Weekend Low Activity</option>
+                        <option value="monsoon">Monsoon Weather</option>
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label>Prediction Horizon</label>
+
+                    <select id="horizon">
+                        <option value="3">3 Days</option>
+                        <option value="5">5 Days</option>
+                        <option value="7">7 Days</option>
+                    </select>
+
+                </div>
+
+                <div class="button-container">
+
+                    <button id="runForecast" class="run-btn">
+                        Run Forecast
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- EXPORT -->
+
+        <section class="card">
+
+            <h3>Export Results</h3>
+
+            <div class="export-buttons">
+
+                <button id="downloadCsv">
+                      Download CSV
+                </button>
+
+                <button id="downloadChart">
+                       Download Chart
+                </button>
+
+                <button id="generateReport">
+                       Generate Report
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
